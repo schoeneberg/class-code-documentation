@@ -2,7 +2,7 @@ Parameters
 ----------
 
 
- .. function:: gt_current_derived_parameters(names)
+ .. function:: get_current_derived_parameters(names)
   
   For a list of names, return a dictionary of those parameters (with those names) and the corresponding values
   Available options (currently, as of Jun 2025)
