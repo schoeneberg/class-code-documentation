@@ -43,6 +43,11 @@ Table of contents
    wrapper_others
 
 .. toctree::
+   :caption: Automatic wrapper generation
+
+   auto_wrapper
+
+.. toctree::
    :caption: C code references
 
    explanatory
