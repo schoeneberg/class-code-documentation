@@ -11,6 +11,7 @@ EXTERNAL_REPO_BRANCH = "master"
 FILES_TO_DOWNLOAD = {
     "explanatory.ini": "explanatory.ini",
     "scripts/warmup.py": "warmup.py",
+    "python/classy/classy.py": "classy.py"
 }
 
 # Directory where files will be saved locally (relative to script execution)
@@ -75,3 +76,22 @@ generated_rst_path = "docs/explanatory.rst"
 with open(generated_rst_path, "w", encoding="utf-8") as f:
     f.write(new_content)
 print(f"Successfully generated RST file: {generated_rst_path}")
+
+# --- Conversion of other custom file, in this case classy.py for the wrapper ---
+custom_file_to_convert = os.path.join(LOCAL_BASE_DIR, FILES_TO_DOWNLOAD["classy.py"])
+
+# We don't generate a single .rst file here, but instead write multiple smaller ones, that will be ..included from different locations
+from convert_classy import convert_classy_sections
+
+sections = convert_classy_sections(custom_content)
+
+# Where to store the desired outputs
+targets = {
+    x: Path(f"docs/_generated/{x}.rst"),
+    for x in sections
+}
+
+# Now write the auto-generated .rst files
+for topic, out_path in targets.items():
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(sections[topics], encoding="utf-8")
