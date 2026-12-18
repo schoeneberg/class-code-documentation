@@ -87,8 +87,7 @@ sections = convert_classy_sections(custom_content)
 
 # Where to store the desired outputs
 targets = {
-    x: Path(f"docs/_generated/{x}.rst"),
-    for x in sections
+    x: Path(f"docs/_generated/{x}.rst") for x in sections.keys()
 }
 
 # Now write the auto-generated .rst files
