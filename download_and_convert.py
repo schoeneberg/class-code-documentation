@@ -96,4 +96,4 @@ targets = {
 # Now write the auto-generated .rst files
 for topic, out_path in targets.items():
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(sections[topics], encoding="utf-8")
+    out_path.write_text(sections[topic], encoding="utf-8")
