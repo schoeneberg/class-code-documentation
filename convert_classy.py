@@ -59,6 +59,6 @@ def convert_classy_sections(text):
 
    for func in all_functions:
       if func["name"] == "Omega_nu":
-          sections["bg"] = write_func(func)
+          sections["bg"] = write_func(func["name"], func["doc"])
 
    return sections
