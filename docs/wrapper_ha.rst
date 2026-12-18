@@ -325,3 +325,5 @@ Less used functions
 .. function:: get_pk_cb_array(k,z, k_size, z_size, nonlinear)
 
    Same as :func:`get_pk_array`, but instead for CDM+baryons
+
+ .. include:: _generated/spec.rst
