@@ -122,6 +122,7 @@ Auto-generated documentation
    
 """
    sections = {x:autoheader for x in sections}
+   print("DEBUG:", all_functions)
    for func in all_functions:
        if func["prop"]:
            sections["par"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
