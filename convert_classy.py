@@ -79,7 +79,7 @@ def extract_functions(text: str, classname: str) -> list[tuple[str, str]]:
 
 # Convert a name and docstring to valid markdown
 def write_func(name, args, doc):
-    header = f"{name}({' , '.join(args)})" if args else func_name
+    header = f"{name}({' , '.join(args)})" if args else name
     indented_doc = "\n".join(
         f"   {line}" if line.strip() else ""
         for line in doc.strip().splitlines()
