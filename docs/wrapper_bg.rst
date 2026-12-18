@@ -91,3 +91,5 @@ Less used functions
   Get redshift corresponding to a given conformal time
 
   :param tau: Conformal time
+
+ .. include:: _generated/bg.rst
