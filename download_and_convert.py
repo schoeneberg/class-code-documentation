@@ -58,7 +58,7 @@ if not all_downloads_successful:
     exit(1) # Fail the build
 
 # --- Conversion of custom file (now located at os.path.join(LOCAL_BASE_DIR, FILES_TO_DOWNLOAD["path/to/custom_file.data"])) ---
-custom_file_to_convert = os.path.join(LOCAL_BASE_DIR, FILES_TO_DOWNLOAD["explanatory.ini"])
+custom_file_to_convert = os.path.join(LOCAL_BASE_DIR, "explanatory.ini")
 print(f"Proceeding to convert custom file: {custom_file_to_convert}")
 # Add your custom file parsing and RST generation logic here
 # This logic will use custom_file_to_convert as input
@@ -78,7 +78,7 @@ with open(generated_rst_path, "w", encoding="utf-8") as f:
 print(f"Successfully generated RST file: {generated_rst_path}")
 
 # --- Conversion of other custom file, in this case classy.py for the wrapper ---
-custom_file_to_convert = os.path.join(LOCAL_BASE_DIR, FILES_TO_DOWNLOAD["classy.py"])
+custom_file_to_convert = os.path.join(LOCAL_BASE_DIR, "classy.py")
 
 # We don't generate a single .rst file here, but instead write multiple smaller ones, that will be ..included from different locations
 from convert_classy import convert_classy_sections
