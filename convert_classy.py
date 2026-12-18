@@ -51,7 +51,17 @@ def _extract_args(node: ast.FunctionDef | ast.AsyncFunctionDef) -> list[str]:
         names.append(f"**{args.kwarg.arg}")
 
     return names
-    
+
+# Check if a given function is a property or not
+def _is_property(node: ast.FunctionDef | ast.AsyncFunctionDef) -> bool:
+    """Return True if `node` is decorated as a `@property` (or aliased/qualified property)."""
+    for dec in node.decorator_list:
+        if isinstance(dec, ast.Name) and dec.id == "property":
+            return True
+        if isinstance(dec, ast.Attribute) and dec.attr == "property":
+            return True
+    return False
+
 def extract_functions(text: str, classname: str) -> list[tuple[str, str]]:
     """Return (name, docstring) pairs for top-level methods of class `classname`."""
     tree = ast.parse(text)
@@ -73,26 +83,45 @@ def extract_functions(text: str, classname: str) -> list[tuple[str, str]]:
             docstring = ast.get_docstring(node, clean=True) or ""
             dependencies = _find_self_dependencies(node, module_list)
             arguments = _extract_args(node)
-            functions.append({"name":node.name, "doc":docstring, "deps":dependencies, "args":arguments})
+            is_property = _is_property(node)
+            functions.append({
+                "name":node.name,
+                "args":arguments,
+                "doc":docstring,
+                "deps":dependencies,
+                "prop":is_property,
+            })
 
     return functions
 
 # Convert a name and docstring to valid markdown
-def write_func(name, args, doc):
+def write_func(name, args, doc, is_prop):
     header = f"{name}({' , '.join(args)})" if args else name
     indented_doc = "\n".join(
         f"   {line}" if line.strip() else ""
         for line in doc.strip().splitlines()
     )
-    return f".. py:function:: {header}\n\n{indented_doc}\n"
+    pre_header = ".. py:property::" if is_prop else "..  py:function::" 
+    return f"{pre_header} {header}\n\n{indented_doc}\n"
+
 
 def convert_classy_sections(text):
-   sections = {}
+   sections = {"bg":""}
 
    all_functions = extract_functions(text, "Class")
 
+   sections["bg"] = """
+Auto-generated documentation
+============================
+
+.. note::
+
+   The following part is automatically parsed from ``python/classy/classy.py``.
+   We would appreciate if you report any bugs/incorrect parses to the developers.
+   
+"""
    for func in all_functions:
-      if func["name"] == "Omega_nu":
-          sections["bg"] = write_func(func["name"], func["args"], func["doc"])
+       if func["name"] == "Omega_nu":
+           sections["bg"] = "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
 
    return sections
