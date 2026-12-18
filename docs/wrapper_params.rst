@@ -168,7 +168,7 @@ These are convenience functions for you to get to your favorite quantities faste
   
   Sound horizon :math:`r_s = \int_{z_\mathrm{drag}}^\infty c_s \mathrm{d}x/H(x)` 
 
-
+ .. include:: _generated/pars.rst
 
 
 
