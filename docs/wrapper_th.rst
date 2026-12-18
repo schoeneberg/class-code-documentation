@@ -19,3 +19,5 @@ Thermodynamic functions
   Get temperature of baryons :math:`T_b(z)` for the redshift z
 
   :param z: Redshift (value or list)
+
+ .. include:: _generated/th.rst
