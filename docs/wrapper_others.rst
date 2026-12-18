@@ -8,3 +8,5 @@ Other functionalities
 .. function:: spectral_distortion()
 
    Returns the frequency array and total amplitude of the spectral distortions in Jy
+
+ .. include:: _generated/other.rst
