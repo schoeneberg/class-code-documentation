@@ -122,6 +122,6 @@ Auto-generated documentation
 """
    for func in all_functions:
        if func["name"] == "Omega_nu":
-           sections["bg"] = "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
+           sections["bg"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
 
    return sections
