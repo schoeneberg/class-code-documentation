@@ -1,5 +1,6 @@
 import requests
 import os
+from pathlib import Path
 
 # --- Configuration for external repository ---
 EXTERNAL_REPO_OWNER = "lesgourg"
