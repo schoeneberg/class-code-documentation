@@ -79,6 +79,8 @@ print(f"Successfully generated RST file: {generated_rst_path}")
 
 # --- Conversion of other custom file, in this case classy.py for the wrapper ---
 custom_file_to_convert = os.path.join(LOCAL_BASE_DIR, "classy.py")
+with open(custom_file_to_convert, 'r', encoding='utf-8') as f:
+    custom_content = f.read()
 
 # We don't generate a single .rst file here, but instead write multiple smaller ones, that will be ..included from different locations
 from convert_classy import convert_classy_sections
