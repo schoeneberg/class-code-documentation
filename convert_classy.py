@@ -106,13 +106,14 @@ def write_func(name, args, doc, is_prop):
 
 
 def convert_classy_sections(text):
-   sections = {"bg":""}
+   sections = ["bg", "par", "th", "spec", "other"]
 
    all_functions = extract_functions(text, "Class")
 
-   sections["bg"] = """
+   autoheader = """
+==============================
 Auto-generated documentation
-============================
+==============================
 
 .. note::
 
@@ -120,8 +121,16 @@ Auto-generated documentation
    We would appreciate if you report any bugs/incorrect parses to the developers.
    
 """
+   sections = {x:autoheader for x in sections}
    for func in all_functions:
-       if func["name"] == "Omega_nu":
+       if func["prop"]:
+           sections["par"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
+       elif func["deps"] == set(["bg"]):
            sections["bg"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
-
+       elif func["deps"] == set(["bg","th"]) or func["deps"] == set(["th"]):
+           sections["th"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
+       elif "hr" in func["deps"]:
+           sections["spec"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
+       else:
+           sections["other"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
    return sections
