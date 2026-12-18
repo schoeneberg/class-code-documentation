@@ -2,9 +2,9 @@ Parameters
 ----------
 
 
- .. function:: get_current_derived_parameters(names)
+ .. function:: get_current_derived_parameter(name)
   
-  For a list of names, return a dictionary of those parameters (with those names) and the corresponding values
+  Return the corresponding parameter
   Available options (currently, as of Jun 2025)
   * h
   * H0
@@ -78,10 +78,14 @@ Parameters
   * y_sd (spectral distortion)
   * mu_sd (spectral distortion)
 
+ .. function:: get_current_derived_parameters(names)
+  
+  Return the derived parameters for an input list of parameters as a dictionary. See also :func:`get_current_derived_parameter`
+
 Convenience functions
 ^^^^^^^^^^^^^^^^^^^^^
 
-These are convenience functions for you to get to your favorite quantities faster, but might be deprecated in the future. Also, for the use with samplers, please always use the :func:`get_derived_parameters`
+These are convenience functions for you to get to your favorite quantities faster, but might be deprecated in the future. Also, for the use with samplers, please always use the :func:`get_derived_parameters` or the newer :func:`get_derived_parameter`
 
  .. function:: age()
   
