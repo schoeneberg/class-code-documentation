@@ -126,9 +126,9 @@ Auto-generated documentation
    for func in all_functions:
        if func["prop"]:
            sections["par"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
-       elif func["deps"] == set(["bg"]):
+       elif set(func["deps"]) == set(["bg"]):
            sections["bg"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
-       elif func["deps"] == set(["bg","th"]) or func["deps"] == set(["th"]):
+       elif set(func["deps"]) == set(["bg","th"]) or set(func["deps"]) == set(["th"]):
            sections["th"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
        elif "hr" in func["deps"]:
            sections["spec"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
