@@ -1,4 +1,5 @@
 import ast
+import textwrap
 
 # Convert a function into a simple string containing only its body (the definition of the actual function, without header or documentation)
 def _body_source(text: str, node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
