@@ -83,7 +83,6 @@ Class works internally in units of Mpc^n, therefore we want to use conversion fa
     print(f"The current CDM density is {rho_cdm_SI[-1]*1e27:.3f} * 10^(-27) kg/m^3")
     print(f"The current CDM density is {rho_cdm_SI[-1]*(cosmo.Mpc_to_m/1e6)**3*1e-22:.3f} * 10^22 kg/pc^3")
     print(f"The current CDM density is {rho_cdm_astro[-1]*1e-10:.3f} * 10^10 Msol/Mpc^3")
-  :rtype: array of numpy arrays
 
 .. Test
   comment:: .. attention:: -- for attention blocks

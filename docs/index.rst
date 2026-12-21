@@ -40,6 +40,7 @@ Table of contents
    wrapper_bg
    wrapper_th
    wrapper_ha
+   wrapper_tr
    wrapper_others
 
 .. toctree::
@@ -50,4 +51,4 @@ Table of contents
 .. toctree::
    :caption: C code references
 
-   explanatory
+   _generated/explanatory

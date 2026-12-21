@@ -9,4 +9,4 @@ Other functionalities
 
    Returns the frequency array and total amplitude of the spectral distortions in Jy
 
- .. include:: _generated/other.rst
+.. include:: _generated/other.rst

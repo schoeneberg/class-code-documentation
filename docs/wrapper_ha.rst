@@ -326,4 +326,4 @@ Less used functions
 
    Same as :func:`get_pk_array`, but instead for CDM+baryons
 
- .. include:: _generated/spec.rst
+.. include:: _generated/spec.rst

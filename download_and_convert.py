@@ -1,6 +1,7 @@
 import requests
 import os
 from pathlib import Path
+import shutil
 
 # --- Configuration for external repository ---
 EXTERNAL_REPO_OWNER = "lesgourg"
@@ -43,7 +44,7 @@ def download_file(external_path, local_relative_path):
     except requests.exceptions.RequestException as e:
         print(f"Error downloading {external_path}: {e}")
         return False
-  
+
 # Create the base directory if it doesn't exist
 os.makedirs(LOCAL_BASE_DIR, exist_ok=True)
 
@@ -73,7 +74,7 @@ with open(custom_file_to_convert, 'r', encoding='utf-8') as f:
     new_content = convert_explanatory(custom_content)
 
 # Now put the new content into the generated file
-generated_rst_path = "docs/explanatory.rst"
+generated_rst_path = "docs/_generated/explanatory.rst"
 with open(generated_rst_path, "w", encoding="utf-8") as f:
     f.write(new_content)
 print(f"Successfully generated RST file: {generated_rst_path}")

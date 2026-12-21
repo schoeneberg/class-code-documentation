@@ -92,4 +92,4 @@ Less used functions
 
   :param tau: Conformal time
 
- .. include:: _generated/bg.rst
+.. include:: _generated/bg.rst
