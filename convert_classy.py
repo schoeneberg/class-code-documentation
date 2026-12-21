@@ -123,15 +123,17 @@ Auto-generated documentation
 """
    sections = {x:autoheader for x in sections}
    print("DEBUG:", all_functions)
+   add_to_spectra = ["scale_independent_growth_factor_f", "scale_independent_growth_factor_f_sigma8", "scale_independent_growth_factor"]
+   excludes = ["__init__"]
    for func in all_functions:
        if func["prop"]:
            sections["par"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
+       elif ("hr" in func["deps"] or "le" in func["deps"] or "fo" in func["deps"]) or func["name"] in add_to_spectra:
+           sections["spec"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
        elif set(func["deps"]) == set(["ba"]):
            sections["bg"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
        elif set(func["deps"]) == set(["ba","th"]) or set(func["deps"]) == set(["th"]):
            sections["th"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
-       elif "hr" in func["deps"]:
-           sections["spec"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
-       else:
+       elif not func["name"] in excludes:
            sections["other"] += "\n"+write_func(func["name"], func["args"], func["doc"], func["prop"])
    return sections
