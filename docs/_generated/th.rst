@@ -11,19 +11,24 @@ Most useful functions
 
 .. py:function:: get_thermodynamics
 
-   Return a dictionary of thermodynbamics quantities at all
-   times.  The name and list of quantities in the returned
-   dictionary are defined in CLASS, in
-   thermodynamics_output_titles() and
-   thermodynamics_output_data(). The keys of the dictionary
-   refer to the scale factor 'scale factor a', redshift 'z',
-   conformal time 'conf. time [Mpc]', and many quantities such as
-   the electron ionization fraction, scattering rates,
-   temperatures, etc. For each key, the dictionary contains an
+   Return a dictionary of thermodynbamics quantities evaluated
+   at all sampled times. The keys of the dictionary
+   refer to the scale factor ``scale factor a``, redshift ``z``,
+   conformal time ``conf. time [Mpc]``, and many quantities such as
+   the electron ionization fraction :math:`x_e(z)` as ``x_e``, 
+   scattering rates :math:`\kappa'(z)` as ``kappa' [Mpc^-1]``,
+   temperatures, visibility functions, etc.
+   For each key, the dictionary contains an
    array of values corresponding to each sampled value of time.
 
-   This function works for whatever request in the 'output'
-   field, and even if 'output' was not passed or left blank.
+   This function works for whatever request in the ``output``
+   field, and even if ``output`` was not passed or left blank.
+
+   .. hint :: 
+     The name and list of quantities in the returned
+     dictionary are defined in CLASS, in
+     ``thermodynamics_output_titles()`` and
+     ``thermodynamics_output_data()``.
 
 Other functions
 ^^^^^^^^^^^^^^^

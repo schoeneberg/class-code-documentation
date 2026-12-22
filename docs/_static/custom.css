@@ -1,0 +1,17 @@
+/* Scope to function/method bodies so top-level rubrics stay untouched */
+.rst-content dl.py > dd .rubric.param-group-banner,
+.bd-content .rubric.param-group-banner,
+.rst-content dl.py > dd p.rubric.param-group-banner,
+.bd-content p.rubric.param-group-banner {
+    display: block;
+    margin: 1rem 0 0.5rem;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-style: italic;
+    color: #5c3416;
+    background-color: rgba(217, 130, 66, 0.14);
+    border-left: 3px solid #c97a3e;
+    border-radius: 3px;
+}
+

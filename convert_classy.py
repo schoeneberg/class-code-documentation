@@ -135,10 +135,7 @@ def sanitize_doclines(doc):
     start_ret, end_ret = find_section(doclines,"Returns")
     if start_ret:
       replacement = format_returns(parse_entries(doclines[start_ret+2:end_ret]))
-      if(len(replacement)==1):
-        doclines[start_ret:end_ret] = []
-      else:
-        doclines[start_ret:end_ret] = replacement
+      doclines[start_ret:end_ret] = replacement
     return doclines
 
 def find_section(doclines: list[str], title: str) -> tuple[int, int] | None:
@@ -200,13 +197,23 @@ def format_returns(entries: list[tuple[str, list[str]]]) -> list[str]:
     if not entries:
         return []
 
-    out: list[str] = []
+    names: list[str] = []
+    summaries: list[str] = []
     for sig, desc in entries:
         name = sig.split(":", 1)[0].strip()
         if name == "None" or sig.strip().endswith(": None"):
             continue
-        summary = " ".join(d for d in desc if d)
-        out.append(f":returns {name}: {summary}" if summary else f"  :return {name}:")
+        names.append(name)
+        summaries.append(" ".join(d for d in desc if d))
+    if len(names)==1:
+      return []
+
+    out: list[str] = []
+    out.append(f":returns: Tuple ``({', '.join(names)})`` containing")
+    out.append("")
+    if any(summaries):
+      for name, summary in zip(names, summaries):
+        out.append(f"   - **{name}**: {summary}" if summary else f"  :return {name}:")
 
     return out
 
@@ -304,8 +311,8 @@ def convert_classy_sections(text):
     # First, sub-sort the possible functions into the different sections
     sec_functions = {x:[] for x in sections}
 
-    add_to_spectra = ["scale_independent_growth_factor_f", "scale_independent_growth_factor_f_sigma8", "scale_independent_growth_factor", "nonlinear_scale_cb"]
-    excludes = ["__init__", "get_current_derived_parameters","get_current_derived_parameter", "__call__", "set_baseline"]
+    add_to_spectra = ["scale_independent_growth_factor_f", "scale_independent_growth_factor_f_sigma8", "scale_independent_growth_factor", "scale_independent_f_sigma8", "effective_f_sigma8", "nonlinear_scale","nonlinear_scale_cb"]
+    excludes = ["__init__", "get_current_derived_parameters","get_derived_parameter", "__call__", "set_baseline"]
     for func in all_functions:
        if func["name"] in excludes:
            continue
@@ -325,9 +332,9 @@ def convert_classy_sections(text):
     SECTION_PRIORITY = 4
     SECTION_OVERLINE_TOP = False
     section_subsectioning = {x:{} for x in sections}
-    section_subsectioning["bg"] = {"highlight": ["get_background", "Hubble", "comoving_distance", "luminosity_distance", "angular_distance", "angular_distance_from_to"], "density":["Om_m","Om_b","Om_cdm","Om_ncdm"],"deprecated":["Omega0_m","Omega0_k","Omega0_cdm"]}
+    section_subsectioning["bg"] = {"highlight": ["get_background", "Hubble", "comoving_distance", "luminosity_distance", "angular_distance", "angular_distance_from_to"], "Density Utilities":["Om_m","Om_b","Om_cdm","Om_ncdm"],"deprecated":["Omega0_m","Omega0_k","Omega0_cdm"]}
     section_subsectioning["th"] = {"highlight": ["get_thermodynamics"]}
-    section_subsectioning["spec"] = {"CMB":["lensed_cl","raw_cl"],"Power":["get_pk_all", "get_pk_and_k_and_z", "pk_tilt"], "Primary":["S8","sigma8","sigma","sigma8_cb","sigma_cb"], "Density":["density_cl"],"deprecated": ["pk","pk_lin", "pk_cb", "pk_lin_at_k_and_z", "pk_cb_lin", "pk_numerical_nw", "pk_analytic_nw", "get_pk", "get_pk_lin","get_pk_cb", "get_pk_cb_lin"]}
+    section_subsectioning["spec"] = {"CMB":["ell_factor","lensed_cl","raw_cl"], "Density":["density_cl"] ,"Power spectrum":["get_pk_all", "get_pk_and_k_and_z", "pk_tilt"], "Primary":["S8","sigma8","sigma","sigma8_cb","sigma_cb"],"deprecated": ["pk","pk_lin", "pk_cb", "pk_lin_at_k_and_z", "pk_cb_lin", "pk_numerical_nw", "pk_analytic_nw", "get_pk", "get_pk_lin","get_pk_cb", "get_pk_cb_lin","nonlinear_scale", "nonlinear_scale_cb"]}
     section_subsectioning["tr"] = {"Spectra":["get_transfer_and_k_and_z","get_Weyl_pk_and_k_and_z"],"Getters":["get_perturbations", "get_primordial","get_sources","get_transfer"]}
 
     section_descriptions = {x:

@@ -2,7 +2,7 @@ Parameters
 ----------
 
 
- .. function:: get_current_derived_parameter(name)
+ .. function:: get_derived_parameter(name)
   
   Return the corresponding parameter
   Available options (currently, as of Jun 2025)
@@ -249,7 +249,7 @@ Parameters
 
  .. function:: get_current_derived_parameters(names)
   
-  Return the derived parameters for an input list of parameters as a dictionary. See also :func:`get_current_derived_parameter`
+  Return the derived parameters for an input list of parameters as a dictionary. See also :func:`get_derived_parameter`
 
 .. include:: _generated/par.rst
 

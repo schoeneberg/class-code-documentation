@@ -166,3 +166,7 @@ These are convenience functions for you to get to your favorite quantities faste
 .. py:property:: kgm3_to_MsolMpc3
 
    Factor to convert from kilograms per meter cube (:math:`\text{kg}/\text{m}^3`) to solar mass per Megaparsec cube (:math:`M_\odot/\text{Mpc}^3`)
+
+.. py:property:: Cl_unit
+
+   Factor to convert from unitless :math:`C_\ell` into ones of units :math:`[\mu\mathrm{K}^2]`. To convert to :math:`D_\ell` (which are often displayed), you will need additionally a factor of :math:`\ell (\ell+1)/(2 \pi)`, see :py:attr:ell_factor:
