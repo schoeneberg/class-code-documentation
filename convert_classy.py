@@ -336,6 +336,15 @@ def convert_classy_sections(text):
        "deprecated":sphinx_section("Deprecated", priority=SECTION_PRIORITY, overline_top=SECTION_OVERLINE_TOP)+"\n"+".. warning::\n  These functions should never be used, they are deprecated an will be removed in future releases\n\n"}
        for x in sections}
 
+    section_descriptions["par"]["Other"] = """
+Convenience functions
+^^^^^^^^^^^^^^^^^^^^^
+
+These are convenience functions for you to get to your favorite quantities faster.
+
+.. hint :: These properties return an object called ``CallableFloat``, which inherits from float but allows old syntax with ``quantity()`` to persist, i.e., ``cosmo.h`` and ``cosmo.h()`` both work. In case you have any trouble with this special object (which should not occur), please report this to the developers. In any case, you can just do ``float(quantity)`` to make it a normal floating point number.
+"""
+
     for section in sections:
         if section in section_subsectioning:
             sec_functions[section] = group_into_subsections(sec_functions[section], section_subsectioning[section].items())

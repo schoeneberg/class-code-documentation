@@ -45,6 +45,7 @@ Table of contents
 
 .. toctree::
    :caption: Automatic wrapper generation
+   :maxdepth: 2
 
    auto_wrapper
 
