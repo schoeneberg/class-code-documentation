@@ -1,5 +1,7 @@
 import requests
 import os
+from pathlib import Path
+import shutil
 
 # --- Configuration for external repository ---
 EXTERNAL_REPO_OWNER = "lesgourg"
@@ -11,6 +13,7 @@ EXTERNAL_REPO_BRANCH = "master"
 FILES_TO_DOWNLOAD = {
     "explanatory.ini": "explanatory.ini",
     "scripts/warmup.py": "warmup.py",
+    "python/classy/classy.py": "classy.py"
 }
 
 # Directory where files will be saved locally (relative to script execution)
@@ -41,7 +44,7 @@ def download_file(external_path, local_relative_path):
     except requests.exceptions.RequestException as e:
         print(f"Error downloading {external_path}: {e}")
         return False
-  
+
 # Create the base directory if it doesn't exist
 os.makedirs(LOCAL_BASE_DIR, exist_ok=True)
 
@@ -57,7 +60,7 @@ if not all_downloads_successful:
     exit(1) # Fail the build
 
 # --- Conversion of custom file (now located at os.path.join(LOCAL_BASE_DIR, FILES_TO_DOWNLOAD["path/to/custom_file.data"])) ---
-custom_file_to_convert = os.path.join(LOCAL_BASE_DIR, FILES_TO_DOWNLOAD["explanatory.ini"])
+custom_file_to_convert = os.path.join(LOCAL_BASE_DIR, "explanatory.ini")
 print(f"Proceeding to convert custom file: {custom_file_to_convert}")
 # Add your custom file parsing and RST generation logic here
 # This logic will use custom_file_to_convert as input
@@ -71,7 +74,27 @@ with open(custom_file_to_convert, 'r', encoding='utf-8') as f:
     new_content = convert_explanatory(custom_content)
 
 # Now put the new content into the generated file
-generated_rst_path = "docs/explanatory.rst"
+generated_rst_path = "docs/_generated/explanatory.rst"
 with open(generated_rst_path, "w", encoding="utf-8") as f:
     f.write(new_content)
 print(f"Successfully generated RST file: {generated_rst_path}")
+
+# --- Conversion of other custom file, in this case classy.py for the wrapper ---
+custom_file_to_convert = os.path.join(LOCAL_BASE_DIR, "classy.py")
+with open(custom_file_to_convert, 'r', encoding='utf-8') as f:
+    custom_content = f.read()
+
+# We don't generate a single .rst file here, but instead write multiple smaller ones, that will be ..included from different locations
+from convert_classy import convert_classy_sections
+
+sections = convert_classy_sections(custom_content)
+
+# Where to store the desired outputs
+targets = {
+    x: Path(f"docs/_generated/{x}.rst") for x in sections.keys()
+}
+
+# Now write the auto-generated .rst files
+for topic, out_path in targets.items():
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(sections[topic], encoding="utf-8")

@@ -40,14 +40,16 @@ Table of contents
    wrapper_bg
    wrapper_th
    wrapper_ha
+   wrapper_tr
    wrapper_others
 
 .. toctree::
    :caption: Automatic wrapper generation
+   :maxdepth: 2
 
    auto_wrapper
 
 .. toctree::
    :caption: C code references
 
-   explanatory
+   _generated/explanatory
